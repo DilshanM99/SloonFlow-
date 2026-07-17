@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/auth/auth-guard.tsx","./src/components/dashboard/header-bar.tsx","./src/components/dashboard/sidebar.tsx","./src/layouts/dashboard-layout.tsx","./src/lib/api.ts","./src/routes/auth/login.tsx","./src/routes/auth/register.tsx","./src/stores/auth.store.ts","./src/stores/theme.store.ts","./vite-env.d.ts"],"version":"5.9.3"}

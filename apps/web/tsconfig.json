@@ -1,0 +1,10 @@
+{
+  "extends": "@sloon/config/typescript/react",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*", "vite-env.d.ts"]
+}

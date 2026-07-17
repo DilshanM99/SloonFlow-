@@ -1,0 +1,434 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// COMPANY & TENANT
+// ============================================
+
+model Company {
+  id           Int       @id @default(autoincrement())
+  name         String
+  slug         String    @unique
+  logo         String?
+  primaryColor String    @default("#6C5CE7")
+  timezone     String    @default("Asia/Colombo")
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  createdBy    Int?
+  updatedBy    Int?
+
+  branches          Branch[]
+  users             User[]
+  roles             Role[]
+  services          Service[]
+  serviceCategories ServiceCategory[]
+  customers         Customer[]
+  auditLogs         AuditLog[]
+  settings          CompanySetting[]
+  userBranches      UserBranch[]
+  stylistServices   StylistService[]
+  bookingServices   BookingService[]
+  shifts            Shift[]
+  blockouts         Blockout[]
+
+  @@map("companies")
+}
+
+model CompanySetting {
+  id        Int    @id @default(autoincrement())
+  companyId Int
+  key       String
+  value     Json
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, key])
+  @@map("company_settings")
+}
+
+// ============================================
+// BRANCH
+// ============================================
+
+model Branch {
+  id        Int      @id @default(autoincrement())
+  companyId Int
+  name      String
+  address   String?
+  city      String?
+  phone     String?
+  timezone  String   @default("Asia/Colombo")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy Int?
+  updatedBy Int?
+
+  company  Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  users    UserBranch[]
+  shifts   Shift[]
+  bookings Booking[]
+
+  @@map("branches")
+}
+
+// ============================================
+// USER & AUTH
+// ============================================
+
+model User {
+  id           Int       @id @default(autoincrement())
+  companyId    Int
+  email        String
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  avatar       String?
+  isOwner      Boolean   @default(false)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  createdBy    Int?
+  updatedBy    Int?
+
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  branches        UserBranch[]
+  userRoles       UserRole[]
+  shifts          Shift[]
+  bookings        Booking[]        @relation("StylistBookings")
+  blockouts       Blockout[]
+  stylistServices StylistService[]
+  refreshTokens   RefreshToken[]
+
+  @@unique([companyId, email])
+  @@map("users")
+}
+
+model UserBranch {
+  id        Int @id @default(autoincrement())
+  companyId Int
+  userId    Int
+  branchId  Int
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  branch  Branch  @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, branchId])
+  @@map("user_branches")
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+// ============================================
+// ROLE & PERMISSIONS
+// ============================================
+
+model Role {
+  id              Int              @id @default(autoincrement())
+  companyId       Int
+  name            String
+  isSystem        Boolean          @default(false)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  createdBy       Int?
+  updatedBy       Int?
+
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userRoles       UserRole[]
+  rolePermissions RolePermission[]
+
+  @@unique([companyId, name])
+  @@map("roles")
+}
+
+model Permission {
+  id              Int              @id @default(autoincrement())
+  action          String           @unique // e.g. "bookings:create", "*"
+  description     String?
+  category        String?          // e.g. "bookings", "users"
+  isSystem        Boolean          @default(true)
+  rolePermissions RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  id           Int @id @default(autoincrement())
+  roleId       Int
+  permissionId Int
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  id     Int @id @default(autoincrement())
+  userId Int
+  roleId Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+// ============================================
+// CUSTOMERS
+// ============================================
+
+model Customer {
+  id        Int       @id @default(autoincrement())
+  companyId Int
+  name      String
+  phone     String
+  email     String?
+  notes     String?
+  birthday  DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  createdBy Int?
+  updatedBy Int?
+
+  company  Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@unique([companyId, phone])
+  @@map("customers")
+}
+
+// ============================================
+// SERVICES
+// ============================================
+
+model ServiceCategory {
+  id          Int       @id @default(autoincrement())
+  companyId   Int
+  name        String
+  description String?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  createdBy   Int?
+  updatedBy   Int?
+
+  company  Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  services Service[]
+
+  @@unique([companyId, name])
+  @@map("service_categories")
+}
+
+model Service {
+  id           Int       @id @default(autoincrement())
+  companyId    Int
+  categoryId   Int?
+  name         String
+  description  String?
+  basePrice    Int       // In cents
+  baseDuration Int       // In minutes
+  bufferTime   Int       @default(0) // In minutes
+  isActive     Boolean   @default(true)
+  sortOrder    Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  createdBy    Int?
+  updatedBy    Int?
+
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  category        ServiceCategory? @relation(fields: [categoryId], references: [id])
+  stylistServices StylistService[]
+  bookingServices BookingService[]
+
+  @@map("services")
+}
+
+model StylistService {
+  id        Int  @id @default(autoincrement())
+  companyId Int
+  userId    Int  // The stylist
+  serviceId Int
+  price     Int? // Override price (cents), null = use base
+  duration  Int? // Override duration (minutes), null = use base
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, serviceId])
+  @@map("stylist_services")
+}
+
+// ============================================
+// SHIFTS & BLOCKOUTS
+// ============================================
+
+model Shift {
+  id        Int      @id @default(autoincrement())
+  companyId Int
+  userId    Int
+  branchId  Int
+  dayOfWeek Int      // 0=Sunday, 1=Monday, ..., 6=Saturday
+  startTime String   // "HH:mm" in branch timezone
+  endTime   String   // "HH:mm" in branch timezone
+  overnight Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy Int?
+  updatedBy Int?
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  branch  Branch  @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, branchId, dayOfWeek])
+  @@map("shifts")
+}
+
+model Blockout {
+  id        Int      @id @default(autoincrement())
+  companyId Int
+  userId    Int
+  startDate DateTime
+  endDate   DateTime
+  reason    String?
+  allDay    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy Int?
+  updatedBy Int?
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("blockouts")
+}
+
+// ============================================
+// BOOKINGS
+// ============================================
+
+enum BookingStatus {
+  HELD
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+model Booking {
+  id           Int           @id @default(autoincrement())
+  companyId    Int
+  branchId     Int
+  stylistId    Int
+  customerId   Int
+  date         DateTime      @db.Date
+  startTime    DateTime
+  endTime      DateTime
+  status       BookingStatus @default(CONFIRMED)
+  isRequested  Boolean       @default(false)
+  isWalkIn     Boolean       @default(false)
+  notes        String?
+  confirmedAt  DateTime?
+  cancelledAt  DateTime?
+  completedAt  DateTime?
+  cancelReason String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  createdBy    Int?
+  updatedBy    Int?
+
+  branch   Branch           @relation(fields: [branchId], references: [id])
+  stylist  User             @relation("StylistBookings", fields: [stylistId], references: [id])
+  customer Customer         @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  services BookingService[]
+
+  // Note: Programmatic validation handles overlap checks in availability engine.
+  // A standard unique constraint would block any duplicate startTime, but does not solve interval overlaps.
+  @@map("bookings")
+}
+
+model BookingService {
+  id        Int @id @default(autoincrement())
+  companyId Int
+  bookingId Int
+  serviceId Int
+  price     Int // Snapshot price at booking time (cents)
+  duration  Int // Snapshot duration at booking time (minutes)
+  sortOrder Int @default(0)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  service Service @relation(fields: [serviceId], references: [id])
+
+  @@map("booking_services")
+}
+
+// ============================================
+// NOTIFICATIONS
+// ============================================
+
+enum NotificationChannel {
+  EMAIL
+  IN_APP
+}
+
+model Notification {
+  id         Int                 @id @default(autoincrement())
+  companyId  Int
+  userId     Int?
+  customerId Int?
+  type       String              // e.g., "booking_confirmed", "booking_cancelled"
+  channel    NotificationChannel
+  title      String
+  body       String
+  data       Json?               // Arbitrary JSON payload
+  isRead     Boolean             @default(false)
+  createdAt  DateTime            @default(now())
+
+  @@map("notifications")
+}
+
+// ============================================
+// AUDIT LOGS
+// ============================================
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  companyId Int
+  userId    Int?
+  action    String   // e.g., "CREATE", "UPDATE", "DELETE"
+  entity    String   // e.g., "Booking", "User"
+  entityId  Int
+  oldData   Json?
+  newData   Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@map("audit_logs")
+}

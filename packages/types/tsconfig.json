@@ -1,0 +1,10 @@
+{
+  "extends": "@sloon/config/typescript/base",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true
+  },
+  "include": ["src/**/*"]
+}

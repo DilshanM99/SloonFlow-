@@ -1,0 +1,22 @@
+{
+  "name": "sloonflow",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "db:generate": "pnpm --filter @sloon/db db:generate",
+    "db:migrate": "pnpm --filter @sloon/db db:migrate",
+    "db:studio": "pnpm --filter @sloon/db db:studio",
+    "db:seed": "pnpm --filter @sloon/db db:seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.0",
+    "prettier": "^3.5.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
