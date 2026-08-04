@@ -1,10 +1,36 @@
 # Progress Tracker
 
 ## Current Sprint
-Sprint 1: Auth & Tenant Core
+Sprint 3: Service Management
 
 ## Status
 🟡 In Progress
+
+---
+
+## 2026-08-04
+
+### Completed
+- Completed Sprint 2: Employee & Role Management
+- API: Created `User` and `Role` management service and controller logic with multi-relation Prisma transaction operations.
+- API: Implemented authorization permission guard middleware checking active users' permissions catalog.
+- Web: Integrated staff lists and slide-over forms utilizing React Hook Form + Zod validation schemas.
+- Web: Implemented custom client permission roles configuration drawers with multi-select checkboxes.
+- UI: Built reusable, boundaries-aware custom `Tooltip` overlays, generic `Modal` containers, slide-over `Drawer` components, and confirmation dialog actions.
+- Cache: Integrated multi-query cache invalidation synchronizing assigned user counts and roles lists dynamically.
+
+### In Progress
+- Sprint 3: Service Management (ServiceCategory and Service CRUD)
+
+### Blocked
+- None
+
+### Decisions Made
+- Consolidated destructive role deletion operations to display an interactive, educational block modal instead of disabling buttons with tooltips (DEC-013).
+- Unified modal page layouts using a flexible `Modal` container with support for entity profiles in headers.
+
+### Next Task
+- Sprint 3: Service categories and services list configuration
 
 ---
 

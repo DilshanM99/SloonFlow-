@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthGuard } from './components/auth/auth-guard.js';
@@ -7,6 +7,25 @@ import { LoginPage } from './routes/auth/login.js';
 import { RegisterPage } from './routes/auth/register.js';
 import { useAuthStore } from './stores/auth.store.js';
 import { useThemeStore, COLOR_MAPS } from './stores/theme.store.js';
+
+// Sprint 2: Lazy-loaded pages for code splitting
+const EmployeesPage = lazy(() =>
+  import('./routes/dashboard/employees/index.js').then((m) => ({ default: m.EmployeesPage }))
+);
+const RolesPage = lazy(() =>
+  import('./routes/dashboard/roles/index.js').then((m) => ({ default: m.RolesPage }))
+);
+
+// Suspense fallback spinner
+function PageLoader() {
+  return (
+    <div className="flex items-center justify-center h-64">
+      <svg className="animate-spin text-[var(--primary)]" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+      </svg>
+    </div>
+  );
+}
 
 // Premium mock page views for Sprint 1 demo
 function DashboardOverview() {
@@ -259,6 +278,9 @@ export function App() {
               <Route path="/dashboard/clients" element={<PagePlaceholder title="Client Relations Catalog" />} />
               <Route path="/dashboard/payments" element={<PagePlaceholder title="Payment Transactions Log" />} />
               <Route path="/dashboard/settings" element={<PagePlaceholder title="Salon workspace Settings" />} />
+              {/* Sprint 2: Employee & Role Management */}
+              <Route path="/dashboard/employees" element={<Suspense fallback={<PageLoader />}><EmployeesPage /></Suspense>} />
+              <Route path="/dashboard/roles" element={<Suspense fallback={<PageLoader />}><RolesPage /></Suspense>} />
             </Route>
           </Route>
 

@@ -35,6 +35,30 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
     },
   ];
 
+  const peopleItems = [
+    {
+      name: 'Employees',
+      to: '/dashboard/employees',
+      icon: (
+        <svg className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="4" />
+          <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.87" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Roles',
+      to: '/dashboard/roles',
+      icon: (
+        <svg className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" viewBox="0 0 24 24">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      ),
+    },
+  ];
+
   const workspaceItems = [
     {
       name: 'Bookings',
@@ -66,6 +90,7 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
       ),
     },
   ];
+
 
   return (
     <aside
@@ -99,6 +124,34 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
             key={item.name}
             to={item.to}
             end={item.end}
+            title={isCollapsed ? item.name : undefined}
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-3 rounded-2xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                isCollapsed ? 'justify-center' : ''
+              } ${
+                isActive
+                  ? 'bg-gradient-to-br from-primary to-primary-hover text-white shadow-md shadow-primary/20'
+                  : 'text-muted-foreground hover:bg-primary/8 dark:hover:bg-primary/10 hover:text-primary dark:hover:text-primary'
+              }`
+            }
+          >
+            <div className="shrink-0">{item.icon}</div>
+            {!isCollapsed && <span className="truncate">{item.name}</span>}
+          </NavLink>
+        ))}
+      </div>
+
+      {/* People Group */}
+      <div className="flex flex-col gap-0.5 mt-2">
+        {!isCollapsed && (
+          <div className="nav-label px-3.5 pb-1.5 pt-3">
+            People
+          </div>
+        )}
+        {peopleItems.map((item) => (
+          <NavLink
+            key={item.name}
+            to={item.to}
             title={isCollapsed ? item.name : undefined}
             className={({ isActive }) =>
               `flex items-center gap-3 px-3 py-3 rounded-2xl text-sm font-semibold transition-all duration-200 cursor-pointer ${

@@ -2,8 +2,37 @@
 
 ## Components
 
-### Status: Not Yet Built
-The UI registry will be populated as components are created during development.
+### Status: Built
+
+#### DataTable
+- Path: `apps/web/src/components/ui/data-table.tsx`
+- Used In: [Employees list page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/employees/index.tsx)
+- Features: Flexible column auto-allocation, shimmer skeleton cells during loading states, pagination control buttons, and sorting indicators.
+
+#### ConfirmDialog
+- Path: `apps/web/src/components/ui/confirm-dialog.tsx`
+- Used In: [Employees list page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/employees/index.tsx) (deactivation dialog), [Roles page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/roles/index.tsx) (deletion dialog & block alert dialog)
+- Features: Glassmorphism design elements (`border-border`), rounded pill actions, configurable colors (`confirmVariant: 'danger' | 'primary'`), and toggleable Cancel trigger (`showCancel?: boolean`).
+
+#### PageHeader
+- Path: `apps/web/src/components/ui/page-header.tsx`
+- Used In: [Employees list page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/employees/index.tsx), [Roles page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/roles/index.tsx)
+- Features: Standardized titles, sub-headers descriptions, and slots for action nodes.
+
+#### Modal
+- Path: `apps/web/src/components/ui/modal.tsx`
+- Used In: [Employees list page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/employees/index.tsx) (profile quick view), [Roles page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/roles/index.tsx) (permissions quick view)
+- Features: Panel corners matching design system (`rounded-[var(--panel-radius)]`), dismissals on outside backdrop clicks, and optional `headerProfile` node mappings for premium card style headers.
+
+#### Drawer
+- Path: `apps/web/src/components/ui/drawer.tsx`
+- Used In: [Employees list page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/employees/index.tsx) (creation form), [Roles page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/roles/index.tsx) (role creator form)
+- Features: Frosted backdrop glass, slide-over translation animations, and flexible sizing constraints.
+
+#### Tooltip
+- Path: `apps/web/src/components/ui/tooltip.tsx`
+- Used In: DataTable row actions, Role card View and Edit action triggers
+- Features: Dynamic coordinates checks (`getBoundingClientRect()`) wrapping items near screen boundary margins (80px), and clean conditional DOM element mounting.
 
 ---
 

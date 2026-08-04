@@ -17,10 +17,10 @@
   --muted-foreground: #5C5464; /* ink-soft - made darker for proper contrast */
   --ink-faint: #9A90A3;
   
-  /* Glass tokens: border is set to white as cards in light mode */
+  /* Glass tokens: border is set to a soft ink tint in light mode for proper contrast */
   --glass: rgba(255, 255, 255, 0.55);
   --glass-strong: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.9); /* white as cards border */
+  --glass-border: rgba(34, 31, 38, 0.08); /* soft ink border for visible contrast */
 
   /* Status Colors */
   --gold: #B98F4E;

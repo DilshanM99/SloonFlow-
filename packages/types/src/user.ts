@@ -8,6 +8,7 @@ export const createUserSchema = z.object({
   phone: z.string().max(20).optional(),
   branchIds: z.array(z.number().int().positive()).min(1),
   roleIds: z.array(z.number().int().positive()).min(1),
+  createdAt: z.string().datetime().optional().or(z.string().optional()), // Allow custom join date on creation
 });
 
 export type CreateUserInput = z.infer<typeof createUserSchema>;
@@ -19,6 +20,7 @@ export const updateUserSchema = z.object({
   branchIds: z.array(z.number().int().positive()).optional(),
   isActive: z.boolean().optional(),
   roleIds: z.array(z.number().int().positive()).optional(),
+  createdAt: z.string().datetime().optional().or(z.string().optional()), // Allow custom join date updates
 });
 
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;
