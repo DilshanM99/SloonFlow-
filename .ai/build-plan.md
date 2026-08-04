@@ -28,14 +28,14 @@
 - [x] DB: Seed script (default company + owner + roles)
 
 ### Sprint 2: Employee & Role Management
-- [ ] API: User module (CRUD, branch assignment)
-- [ ] API: Role module (CRUD, permission catalog)
-- [ ] API: UserRole assignment
-- [ ] API: Authorization middleware (permission checking)
-- [ ] Web: Employee list page (DataTable)
-- [ ] Web: Employee create/edit form
-- [ ] Web: Role management page
-- [ ] Web: Permission assignment UI
+- [x] API: User module (CRUD, branch assignment)
+- [x] API: Role module (CRUD, permission catalog)
+- [x] API: UserRole assignment
+- [x] API: Authorization middleware (permission checking)
+- [x] Web: Employee list page (DataTable)
+- [x] Web: Employee create/edit form
+- [x] Web: Role management page
+- [x] Web: Permission assignment UI
 
 ### Sprint 3: Service Management
 - [ ] API: ServiceCategory module (CRUD)
