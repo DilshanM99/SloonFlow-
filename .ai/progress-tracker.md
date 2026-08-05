@@ -1,10 +1,36 @@
 # Progress Tracker
 
 ## Current Sprint
-Sprint 3: Service Management
+Sprint 4: Shift Management
 
 ## Status
 🟡 In Progress
+
+---
+
+## 2026-08-05
+
+### Completed
+- Completed Sprint 3: Service Management
+- API: Implemented `ServiceCategory`, `Service`, and `StylistService` backend service logic and controllers with multi-tenant company ID scoping.
+- API: Configured soft-delete (`isActive = false`) for service records to safeguard historical appointment logs.
+- API: Added pre-deletion checks on service categories blocking deletion if services are attached.
+- Web: Built `ServicesPage` (`/dashboard/services`) featuring interactive category/service tab navigation, search query filters, status toggles, and service cards.
+- Web: Created `CategoryForm`, `ServiceForm` (with decimal-to-cents format conversions), and `StylistOverrideForm` for managing price and duration overrides per stylist.
+- UI: Customized custom select chevrons across `.field-select` elements for a consistent glassmorphism aesthetic.
+
+### In Progress
+- Sprint 4: Shift Management (Weekly recurring shifts, blockouts)
+
+### Blocked
+- None
+
+### Decisions Made
+- Added a nullable `promotionalPrice` integer column to `Service` model (Option B) for promotional/special rate pricing without separate table overhead (DEC-014).
+- Styled all `<select>` form elements with custom SVG chevrons via `appearance: none` and `.field-select` in `index.css`.
+
+### Next Task
+- Sprint 4: Shift Management API and weekly grid UI
 
 ---
 

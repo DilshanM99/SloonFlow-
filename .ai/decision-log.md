@@ -100,3 +100,10 @@ This prevents future AI sessions from re-discovering or overriding past decision
 **Rationale:** Disabled buttons create friction because they hide information and can appear "broken". Hover tooltips do not translate to touch screen devices (mobile/tablet). Letting the network request fail is poor practice as it leads to unnecessary backend hits and generic toast alerts. Utilizing the unified modal/dialog wrapper to present a clean, single-action ("Understood") notice explaining why the item cannot be deleted (e.g., listing how many active staff are assigned) guides the user clearly and behaves perfectly on all device widths.
 **Impact:** `ConfirmDialog` was enhanced to support `showCancel` and `confirmVariant` configurations. Applied this alert modal to role cards inside the dashboard view.
 
+## DEC-014: Service Promotional Pricing (Option B)
+**Date:** 2026-08-05
+**Decision:** Add a nullable `promotionalPrice` integer column (in cents) directly to the `Service` Prisma model.
+**Alternatives Considered:** Creating a separate `promotions` table with date range rules, or keeping `basePrice` only for MVP (deferring promotional pricing to Phase 2).
+**Rationale:** A dedicated promotions engine with complex date ranges and eligibility constraints is heavy for Phase 1 MVP scope. Adding `promotionalPrice Int?` to `Service` provides an immediate, lightweight mechanism to support sale pricing without schema migration overhead or blocking Sprint 4.
+**Impact:** Updated `schema.prisma`, `@sloon/types`, `ServiceForm`, and card rendering to display strikethrough base prices and highlighted sale prices when `promotionalPrice` is set.
+

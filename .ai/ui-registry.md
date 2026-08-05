@@ -34,6 +34,21 @@
 - Used In: DataTable row actions, Role card View and Edit action triggers
 - Features: Dynamic coordinates checks (`getBoundingClientRect()`) wrapping items near screen boundary margins (80px), and clean conditional DOM element mounting.
 
+#### CategoryForm
+- Path: `apps/web/src/components/forms/category-form.tsx`
+- Used In: [Services page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/services/index.tsx) (create/edit category drawer)
+- Features: react-hook-form + Zod validation, category name, description, and sort order controls.
+
+#### ServiceForm
+- Path: `apps/web/src/components/forms/service-form.tsx`
+- Used In: [Services page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/services/index.tsx) (create/edit service drawer)
+- Features: Automatic decimal-to-cents price conversion, category selector, optional promotional rate field, duration and buffer time inputs, and active status toggle.
+
+#### StylistOverrideForm
+- Path: `apps/web/src/components/forms/stylist-override-form.tsx`
+- Used In: [Services page](file:///c:/Projects/SloonFlow/apps/web/src/routes/dashboard/services/index.tsx) (stylist assignment modal)
+- Features: Active employee selector, custom price and duration overrides table, inline edit/remove handlers.
+
 ---
 
 ## Planned Components

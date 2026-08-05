@@ -278,17 +278,37 @@ Get current company details.
 ## Service Module
 
 ### GET /categories
+List all categories for current company.
+
 ### POST /categories
 **Request:**
 ```json
 {
   "name": "Haircuts",
-  "description": "All hair cutting services"
+  "description": "All hair cutting services",
+  "sortOrder": 0
 }
 ```
 
+### PATCH /categories/:id
+**Request:**
+```json
+{
+  "name": "Hair & Styling",
+  "description": "Updated description"
+}
+```
+
+### DELETE /categories/:id
+Deletes category. Blocked if category contains active services.
+
+---
+
 ### GET /services
 **Query:** `?categoryId=1&isActive=true`
+
+### GET /services/:id
+Includes `category` relation and array of `stylistServices` overrides.
 
 ### POST /services
 **Request:**
@@ -297,11 +317,25 @@ Get current company details.
   "name": "Men's Haircut",
   "description": "Classic men's haircut with styling",
   "basePrice": 2500,
+  "promotionalPrice": 2000,
   "baseDuration": 30,
   "bufferTime": 5,
-  "categoryId": 1
+  "categoryId": 1,
+  "isActive": true,
+  "sortOrder": 0
 }
 ```
+
+### PATCH /services/:id
+Partial update for service details or active status toggle.
+
+### DELETE /services/:id
+Soft-deletes service (`isActive = false`) to preserve appointment history.
+
+---
+
+### GET /services/:id/stylist-overrides
+List all stylist price/duration overrides for a service.
 
 ### POST /services/:id/stylist-overrides
 **Request:**
@@ -312,6 +346,9 @@ Get current company details.
   "duration": 20
 }
 ```
+
+### DELETE /services/:id/stylist-overrides/:stylistId
+Removes custom price/duration override for specified stylist.
 
 ---
 
