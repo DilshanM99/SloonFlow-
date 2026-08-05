@@ -15,6 +15,9 @@ const EmployeesPage = lazy(() =>
 const RolesPage = lazy(() =>
   import('./routes/dashboard/roles/index.js').then((m) => ({ default: m.RolesPage }))
 );
+const ServicesPage = lazy(() =>
+  import('./routes/dashboard/services/index.js').then((m) => ({ default: m.ServicesPage }))
+);
 
 // Suspense fallback spinner
 function PageLoader() {
@@ -274,7 +277,7 @@ export function App() {
             <Route element={<DashboardLayout />}>
               <Route path="/dashboard" element={<DashboardOverview />} />
               <Route path="/dashboard/calendar" element={<PagePlaceholder title="Appointments Calendar" />} />
-              <Route path="/dashboard/services" element={<PagePlaceholder title="Salon Services Menu" />} />
+              <Route path="/dashboard/services" element={<Suspense fallback={<PageLoader />}><ServicesPage /></Suspense>} />
               <Route path="/dashboard/clients" element={<PagePlaceholder title="Client Relations Catalog" />} />
               <Route path="/dashboard/payments" element={<PagePlaceholder title="Payment Transactions Log" />} />
               <Route path="/dashboard/settings" element={<PagePlaceholder title="Salon workspace Settings" />} />

@@ -217,6 +217,7 @@ async function main() {
         name: 'Facial',
         description: 'Deep cleansing and hydration treatment',
         basePrice: 5000, // $50.00
+        promotionalPrice: 4000, // $40.00
         baseDuration: 60, // 60 minutes
         bufferTime: 10,
       },

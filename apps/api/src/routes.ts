@@ -4,6 +4,7 @@ import { companyRouter } from './modules/companies/companies.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { rolesRouter } from './modules/roles/roles.routes.js';
 import { permissionsRouter } from './modules/permissions/permissions.routes.js';
+import { servicesRouter } from './modules/services/services.routes.js';
 import { requireAuth } from './middleware/auth.js';
 import { db } from '@sloon/db';
 
@@ -26,6 +27,7 @@ router.use('/companies', companyRouter);
 router.use('/users', usersRouter);
 router.use('/roles', rolesRouter);
 router.use('/permissions', permissionsRouter);
+router.use('/', servicesRouter);
 
 // Lightweight branches lookup — returns branches for the current company
 // A full branches CRUD module will be added in a future sprint

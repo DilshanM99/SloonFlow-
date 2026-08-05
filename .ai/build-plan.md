@@ -38,13 +38,13 @@
 - [x] Web: Permission assignment UI
 
 ### Sprint 3: Service Management
-- [ ] API: ServiceCategory module (CRUD)
-- [ ] API: Service module (CRUD)
-- [ ] API: StylistService module (price/duration overrides)
-- [ ] API/Web: Support for flat service rates and configuration of special/promotional rates
-- [ ] Web: Service category management
-- [ ] Web: Service list + create/edit
-- [ ] Web: Stylist-service assignment with overrides
+- [x] API: ServiceCategory module (CRUD)
+- [x] API: Service module (CRUD)
+- [x] API: StylistService module (price/duration overrides)
+- [x] API/Web: Support for flat service rates and configuration of special/promotional rates
+- [x] Web: Service category management
+- [x] Web: Service list + create/edit
+- [x] Web: Stylist-service assignment with overrides
 
 ### Sprint 4: Shift Management
 - [ ] API: Shift module (weekly recurring shifts)
