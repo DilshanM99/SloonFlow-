@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Outlet } from 'react-router';
 import { Sidebar } from '../components/dashboard/sidebar.js';
 import { HeaderBar } from '../components/dashboard/header-bar.js';
@@ -33,19 +33,20 @@ export function DashboardLayout() {
   const { company } = useAuthStore();
 
   const primaryColor = company?.primaryColor || '#6B3F69';
-  const primaryForeground = getContrastColor(primaryColor);
-  const primaryHover = getHoverColor(primaryColor);
+
+  // Inject company brand color onto :root so ALL CSS consumers see it —
+  // CSS classes, @theme tokens, field-input:focus rings, SVG fills, etc.
+  // This mirrors the same mechanism used in theme.store.ts.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.style.setProperty('--primary', primaryColor);
+    root.style.setProperty('--primary-foreground', getContrastColor(primaryColor));
+    root.style.setProperty('--primary-hover', getHoverColor(primaryColor));
+    root.style.setProperty('--ring', primaryColor);
+  }, [primaryColor]);
 
   return (
-    <div
-      style={{
-        '--primary': primaryColor,
-        '--primary-foreground': primaryForeground,
-        '--primary-hover': primaryHover,
-        '--ring': primaryColor,
-      } as React.CSSProperties}
-      className="relative z-0 min-h-screen bg-background text-foreground transition-colors duration-300 p-5 flex gap-5"
-    >
+    <div className="relative z-0 min-h-screen bg-background text-foreground transition-colors duration-300 p-5 flex gap-5">
       {/* Static Ambient Color Blobs - Lumière signature aura effect */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         {/* Blob 1 - primary color tint */}
