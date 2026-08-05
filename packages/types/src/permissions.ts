@@ -1,4 +1,7 @@
 export const PERMISSIONS = {
+  // Super Admin
+  '*': 'Super Admin - All Permissions',
+
   // Bookings
   'bookings:create': 'Create bookings',
   'bookings:read-own': 'View own bookings',
@@ -50,7 +53,21 @@ export const PERMISSIONS = {
   'notifications:read': 'View notifications',
 } as const;
 
-export type Permission = keyof typeof PERMISSIONS | '*';
+export type Permission = keyof typeof PERMISSIONS;
+
+/** Derives category from action string: "bookings:create" → "bookings", "*" → "admin" */
+function deriveCategory(action: string): string {
+  if (action === '*') return 'admin';
+  return action.split(':')[0];
+}
+
+/** Full permission catalog ready for DB upsert — single source of truth */
+export const PERMISSION_CATALOG: { action: string; description: string; category: string }[] =
+  (Object.entries(PERMISSIONS) as [string, string][]).map(([action, description]) => ({
+    action,
+    description,
+    category: deriveCategory(action),
+  }));
 
 export function hasPermission(userPermissions: string[], required: Permission): boolean {
   if (userPermissions.includes('*')) return true;

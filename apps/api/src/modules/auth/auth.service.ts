@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { db } from '@sloon/db';
 import { AppError } from '../../lib/app-error.js';
 import type { RegisterInput, LoginInput } from '@sloon/types';
+import { PERMISSION_CATALOG } from '@sloon/types';
 
 const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET || 'change-me-in-production-32-chars-min';
 const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'change-me-in-production-32-chars-min';
@@ -61,24 +62,12 @@ export class AuthService {
         },
       });
 
-      // Find or create global permission catalog
-      const permissionsList = [
-        { action: '*', description: 'Super Admin - All Permissions', category: 'admin' },
-        { action: 'bookings:create', description: 'Create bookings', category: 'bookings' },
-        { action: 'bookings:read-own', description: 'View own bookings', category: 'bookings' },
-        { action: 'bookings:read-all', description: 'View all bookings', category: 'bookings' },
-        { action: 'bookings:update', description: 'Update booking status', category: 'bookings' },
-        { action: 'bookings:delete', description: 'Cancel/delete bookings', category: 'bookings' },
-        { action: 'users:read', description: 'View employees', category: 'users' },
-        { action: 'shifts:read', description: 'View shifts', category: 'shifts' },
-        { action: 'services:read', description: 'View services', category: 'services' },
-      ];
-
+      // Bootstrap the full permission catalog from the shared source-of-truth
       const permMap: Record<string, number> = {};
-      for (const perm of permissionsList) {
+      for (const perm of PERMISSION_CATALOG) {
         const dbPerm = await tx.permission.upsert({
           where: { action: perm.action },
-          update: {},
+          update: { description: perm.description, category: perm.category },
           create: perm,
         });
         permMap[perm.action] = dbPerm.id;

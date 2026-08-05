@@ -1,6 +1,43 @@
 import { PrismaClient, BookingStatus } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
+// Full permission catalog — must mirror packages/types/src/permissions.ts
+const SEED_PERMISSION_CATALOG = [
+  { action: '*',               description: 'Super Admin - All Permissions', category: 'admin' },
+  { action: 'bookings:create',   description: 'Create bookings',             category: 'bookings' },
+  { action: 'bookings:read-own', description: 'View own bookings',           category: 'bookings' },
+  { action: 'bookings:read-all', description: 'View all bookings',           category: 'bookings' },
+  { action: 'bookings:update',   description: 'Update booking status',       category: 'bookings' },
+  { action: 'bookings:delete',   description: 'Cancel/delete bookings',      category: 'bookings' },
+  { action: 'users:create',      description: 'Create employees',            category: 'users' },
+  { action: 'users:read',        description: 'View employees',              category: 'users' },
+  { action: 'users:update',      description: 'Edit employees',              category: 'users' },
+  { action: 'users:delete',      description: 'Deactivate employees',        category: 'users' },
+  { action: 'roles:create',      description: 'Create roles',               category: 'roles' },
+  { action: 'roles:read',        description: 'View roles',                 category: 'roles' },
+  { action: 'roles:update',      description: 'Edit roles',                 category: 'roles' },
+  { action: 'roles:delete',      description: 'Delete roles',               category: 'roles' },
+  { action: 'services:create',   description: 'Create services',            category: 'services' },
+  { action: 'services:read',     description: 'View services',              category: 'services' },
+  { action: 'services:update',   description: 'Edit services',              category: 'services' },
+  { action: 'services:delete',   description: 'Delete services',            category: 'services' },
+  { action: 'shifts:create',     description: 'Create shifts',              category: 'shifts' },
+  { action: 'shifts:read',       description: 'View shifts',                category: 'shifts' },
+  { action: 'shifts:update',     description: 'Edit shifts',                category: 'shifts' },
+  { action: 'shifts:delete',     description: 'Delete shifts',              category: 'shifts' },
+  { action: 'company:read',      description: 'View company settings',      category: 'company' },
+  { action: 'company:update',    description: 'Edit company settings',      category: 'company' },
+  { action: 'branches:create',   description: 'Create branches',            category: 'branches' },
+  { action: 'branches:read',     description: 'View branches',              category: 'branches' },
+  { action: 'branches:update',   description: 'Edit branches',              category: 'branches' },
+  { action: 'branches:delete',   description: 'Delete branches',            category: 'branches' },
+  { action: 'customers:create',  description: 'Create customers',           category: 'customers' },
+  { action: 'customers:read',    description: 'View customers',             category: 'customers' },
+  { action: 'customers:update',  description: 'Edit customers',             category: 'customers' },
+  { action: 'customers:delete',  description: 'Delete customers',           category: 'customers' },
+  { action: 'notifications:read',description: 'View notifications',         category: 'notifications' },
+];
+
 const prisma = new PrismaClient();
 
 async function main() {
@@ -31,22 +68,10 @@ async function main() {
     },
   });
 
-  // 3. Create permissions catalog
-  const permissionActions = [
-    { action: '*', description: 'Super Admin - All Permissions', category: 'admin' },
-    { action: 'bookings:create', description: 'Create bookings', category: 'bookings' },
-    { action: 'bookings:read-own', description: 'View own bookings', category: 'bookings' },
-    { action: 'bookings:read-all', description: 'View all bookings', category: 'bookings' },
-    { action: 'bookings:update', description: 'Update booking status', category: 'bookings' },
-    { action: 'bookings:delete', description: 'Cancel/delete bookings', category: 'bookings' },
-    { action: 'users:read', description: 'View employees', category: 'users' },
-    { action: 'shifts:read', description: 'View shifts', category: 'shifts' },
-    { action: 'services:read', description: 'View services', category: 'services' },
-  ];
-
+  // 3. Create full permission catalog
   const dbPermissions: Record<string, number> = {};
 
-  for (const perm of permissionActions) {
+  for (const perm of SEED_PERMISSION_CATALOG) {
     const dbPerm = await prisma.permission.upsert({
       where: { action: perm.action },
       update: { description: perm.description, category: perm.category },
